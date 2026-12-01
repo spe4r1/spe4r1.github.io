@@ -5,21 +5,24 @@ window.portfolio = {
   interests: ["웹 해킹", "모바일 보안", "모의해킹"],
   skills: [],
   resume: [
-    { label: "학력·교육", entries: [
-      { title: "대구대학교", detail: "사이버보안전공" },
-      { title: "화이트햇 스쿨", detail: "4기 수료" },
+    { label: "2022년", entries: [
+      { title: "대구대학교", detail: "사이버보안전공" }
+    ] },
+    { label: "2023년", entries: [
       { title: "KISA 실전형 사이버훈련장", detail: "스피어피싱 과정" },
+      { title: "KISA 실전형 사이버훈련장", detail: "상위 30인 선발" },
+      { title: "스피어피싱 대응훈련 동상" },
+      { title: "공군 정보보호병 입대" }
+    ] },
+    { label: "2025년", entries: [
+      { title: "scriptCTF 일반부 2위" },
       { title: "42경산" }
     ] },
-    { label: "실무 경험", entries: [
+    { label: "2026년", entries: [
       { title: "네이버 클라우드 MSP 파트너사", detail: "단기 인턴" },
-      { title: "윈스테크넷 산학협력 프로젝트", detail: "Cloud IPS SaaS 개발" }
-    ] },
-    { label: "수상·선발", entries: [
-      { title: "국가보안기술연구소장상", detail: "한국정보보호학회 논문 「역방향 추적 기반 Android intent 취약점 분석 기법」" },
-      { title: "scriptCTF 일반부 2위" },
-      { title: "스피어피싱 대응훈련 동상" },
-      { title: "KISA 실전형 사이버훈련장", detail: "상위 30인 선발" }
+      { title: "윈스테크넷 산학협력 프로젝트", detail: "Cloud IPS SaaS 개발" },
+      { title: "화이트햇 스쿨", detail: "4기 수료" },
+      { title: "국가보안기술연구소장상", detail: "한국정보보호학회 논문 「역방향 추적 기반 Android intent 취약점 분석 기법」" }
     ] }
   ],
   contact: { email: "", github: "", blog: "" },
