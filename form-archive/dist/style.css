@@ -85,14 +85,33 @@ h2 { font-size: clamp(2.35rem, 3.55vw, 4rem); font-weight: 500; letter-spacing: 
 .about-text { font-size: 1.08rem; line-height: 1.9; letter-spacing: -.025em; color: var(--soft); word-break: keep-all; overflow-wrap: anywhere; }
 .author-email:not([hidden]) { display: inline-block; margin-top: 18px; text-decoration: underline; text-underline-offset: 5px; overflow-wrap: anywhere; }
 .profile-fields { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 20px 0 0; font-size: .925rem; line-height: 1.7; }
-.profile-fields dt, .resume-group h3 { font-weight: 600; }
+.profile-fields dt { font-weight: 600; }
 .profile-fields dd { margin: 0; color: var(--soft); }
-.resume-group { display: grid; grid-template-columns: minmax(80px, 23%) 1fr; gap: 16px; align-items: baseline; }
-.resume-group + .resume-group { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-.resume-group h3 { font-size: 1rem; }
+.experience-inner { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 8%; align-items: start; }
+#experience-title { font-size: clamp(2.35rem, 3.55vw, 4rem); }
+.resume { --rail-x: .5rem; --text-inset: clamp(1.9rem, 3.4vw, 3.2rem); --node-y: .85rem; --rail: #485775; }
+.resume-year, .resume-list li { position: relative; padding-inline-start: var(--text-inset); }
+.resume-year { display: flex; align-items: center; gap: 1rem; padding-bottom: 1rem; }
+.resume-year::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, #354054, transparent); }
+.resume-year-label { display: inline-block; padding: .2rem .65rem; border: 1px solid #36435d; border-radius: 4px; background: #192130; color: #c5d6ff; font: 600 .875rem/1.3 var(--mono); }
 .resume-list { margin: 0; padding: 0; list-style: none; }
-.resume-list li { display: grid; gap: 4px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-.resume-list li + li { margin-top: 16px; }
+.resume-list li { display: grid; gap: .25rem; padding-bottom: 1.1rem; word-break: keep-all; overflow-wrap: anywhere; }
+.resume-list strong { font-size: clamp(1rem, 1.4vw, 1.2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.55; }
+.resume-list .meta { color: var(--soft); font-size: .9375rem; line-height: 1.6; }
+.resume-group:not(:last-child) li:last-child { padding-bottom: 2.25rem; }
+.resume-group:last-child li:last-child { padding-bottom: 0; }
+/* Each segment joins two markers, including the gap between years. */
+.resume-year::before, .resume-list li::before {
+  content: ""; position: absolute; inset-inline-start: var(--rail-x); top: var(--node-y); bottom: calc(-1 * var(--node-y));
+  width: 1px; background: var(--rail); transform: translateX(-50%);
+}
+.resume-group:last-child li:last-child::before { content: none; }
+.resume-year-label::before, .resume-list li::after {
+  content: ""; position: absolute; inset-inline-start: var(--rail-x); top: var(--node-y); transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--bg);
+}
+.resume-year-label::before { width: .95rem; height: .95rem; border: 2px solid #a6beff; }
+.resume-list li::after { width: .43rem; height: .43rem; border: 1px solid #899bbf; }
 #contact-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; }
 #contact-info .author-email { margin: 0; }
 .email { font-size: clamp(1.35rem,2.35vw,2.6rem); letter-spacing: -.055em; overflow-wrap: anywhere; }
@@ -149,15 +168,12 @@ body:has(dialog[open]) { overflow: hidden; }
   .cards { grid-template-columns: 1fr; gap: 32px; }
   .reader-head { grid-template-columns: 1fr; gap: 22px; }
   .reader-image { max-height: 220px; }
-  .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 25px; }
+  .about-inner, .contact-inner, .experience-inner { grid-template-columns: 1fr; gap: 25px; }
 }
 @media (max-width: 360px) {
   .shell { width: calc(100% - 30px); }
   nav { gap: 10px; }
   .hero { padding-top: 38px; }
-}
-@media (max-width: 480px) {
-  .resume-group { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

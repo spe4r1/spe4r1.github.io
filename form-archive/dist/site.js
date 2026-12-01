@@ -88,7 +88,9 @@
       if (entry.detail) item.append(create("span", "meta", entry.detail));
       list.append(item);
     }
-    group.append(create("h3", "", label), list);
+    const year = create("h3", "resume-year");
+    year.append(create("span", "resume-year-label", label));
+    group.append(year, list);
     resume.append(group);
   }
 
