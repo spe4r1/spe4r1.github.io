@@ -88,11 +88,27 @@
     rect(7,10,13,1,"#53727a"); rect(9,12,2,3,"#99edcf"); rect(16,12,2,3,"#99edcf");
     rect(12,16,3,1,"#99edcf"); rect(8,16,2,1,"#db9c8c"); rect(18,16,2,1,"#db9c8c");
     rect(23,12,2,1,"#778780"); rect(23,14,2,1,"#778780"); rect(23,18,1,1,"#d37753");
-    if (canvas.classList.contains("seated-sprite")) {
-      // Show the back of the CRT, arms at the keyboard and knees bent over the stool.
+    if (canvas.classList.contains("step-sprite")) {
+      c.clearRect(4,30,23,5);
+      rect(8,30,5,3,ink); rect(6,32,6,2,ink); rect(7,31,3,2,"#66858a");
+      rect(18,30,4,2,ink); rect(20,31,5,2,ink); rect(21,31,3,1,"#66858a");
+    }
+    if (canvas.classList.contains("side-sprite")) {
+      c.clearRect(2,5,27,18);
+      rect(8,5,15,17,ink); rect(6,7,19,13,ink); rect(8,7,15,14,shell);
+      rect(8,6,13,2,light); rect(7,9,4,10,"#263e4b"); rect(7,12,2,3,"#99edcf");
+      rect(12,8,1,12,shade); rect(22,8,2,12,shade);
+      for (let row = 10; row < 16; row += 2) rect(15,row,5,1,"#89968e");
+      c.clearRect(23,22,6,5); rect(18,23,4,5,ink); rect(18,26,3,2,light);
+    }
+    const sitting = canvas.classList.contains("seated-sprite");
+    if (sitting || canvas.classList.contains("back-sprite")) {
       rect(5,8,18,12,shell); rect(5,8,2,11,shade);
       for (let row = 10; row < 16; row += 2) rect(10,row,9,1,"#89968e");
       rect(17,17,4,2,light); rect(19,17,2,1,shade);
+      c.clearRect(23,21,6,6); rect(10,23,12,5,"#54838b"); rect(19,23,3,5,"#82b0ac");
+    }
+    if (sitting) {
       c.clearRect(0,23,32,15);
       rect(9,22,14,7,ink); rect(10,23,12,5,"#54838b"); rect(19,23,3,5,"#82b0ac");
       rect(5,22,5,4,ink); rect(4,21,4,3,light);

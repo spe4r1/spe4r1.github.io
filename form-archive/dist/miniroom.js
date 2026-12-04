@@ -6,6 +6,8 @@
   const actor = scene.querySelector(".room-actor");
   const friend = document.getElementById("room-friend");
   const computer = scene.querySelector(".room-computer");
+  const screen = scene.querySelector(".crt-screen");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const browser = document.getElementById("profile-browser");
   const maximize = document.getElementById("ie-maximize");
   const directions = new Map([
@@ -19,10 +21,11 @@
     back: [688, 436], left: [294, 590], front: [591, 685], right: [946, 560]
   };
   const stool = {x: 431, y: 486};
-  const deskApproach = {x: 515, y: 540};
+  const deskApproach = {x: 475, y: 546};
+  const besideStool = {x: 447, y: 525};
   let x = width * 0.52, y = height * 0.77;
   let destination = null, frame = 0, lastTime = 0;
-  let seated = false, openTimer;
+  let deskVisit = null;
   const pressed = new Set();
 
   function edgeX(start, end, atY) {
@@ -37,20 +40,24 @@
     return {x: Math.min(maxX, Math.max(minX, nextX)), y: footY};
   }
 
+  function roomPosition(point) {
+    return {left: (100 * point.x / width) + "%", top: (100 * point.y / height) + "%"};
+  }
+
   function place(next) {
     x = next.x;
     y = next.y;
-    actor.style.left = (100 * x / width) + "%";
-    actor.style.top = (100 * y / height) + "%";
+    Object.assign(actor.style, roomPosition(next));
   }
 
   function move(dx, dy) {
     const next = floorPoint(x + dx, y + dy);
     if (Math.abs(next.x - x) > 0.1) actor.classList.toggle("face-right", next.x > x);
     actor.classList.toggle("walking", Math.abs(next.x - x) + Math.abs(next.y - y) > 0.1);
+    const towardChair = (next.x - x) * (besideStool.x - x) + (next.y - y) * (besideStool.y - y);
     place(next);
-    // The approach overlaps the walkable floor just in front of the painted stool.
-    if (((x - 439) / 108) ** 2 + ((y - 510) / 72) ** 2 <= 1) sitAtDesk();
+    if ((towardChair > 0 || destination === deskApproach) &&
+        ((x - 454) / 48) ** 2 + ((y - 530) / 45) ** 2 <= 1) sitAtDesk();
   }
 
   function stop() {
@@ -61,24 +68,72 @@
     actor.classList.remove("walking");
   }
 
-  function sitAtDesk() {
+  async function sitAtDesk() {
     stop();
-    seated = true;
-    actor.classList.remove("face-right");
-    actor.classList.add("seated");
+    const visit = {entry: {x, y}, animation: null, opened: false};
+    deskVisit = visit;
     document.getElementById("room-speech").textContent = "";
-    place(stool);
-    openTimer = setTimeout(() => {
-      if (seated && !home.hidden && !document.hidden) browser.showModal();
-    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600);
+
+    function play(element, keyframes, duration, easing = "ease-in-out") {
+      visit.animation = element.animate(keyframes, {duration, easing});
+      return visit.animation.finished;
+    }
+
+    try {
+      const animate = !reducedMotion.matches && typeof actor.animate === "function";
+      if (animate) {
+        actor.classList.toggle("face-right", besideStool.x > x);
+        actor.classList.add("walking");
+        const distance = Math.hypot(besideStool.x - x, besideStool.y - y);
+        await play(actor, [roomPosition(visit.entry), roomPosition(besideStool)], Math.max(340, distance * 9), "ease-out");
+        place(besideStool);
+        actor.classList.remove("walking", "face-right");
+
+        actor.dataset.pose = "side";
+        await play(friend, [{rotate: "0deg"}, {rotate: "-5deg", offset: .45}, {rotate: "0deg"}], 260);
+        actor.dataset.pose = "back";
+        // Rise onto the cushion, then settle down onto it.
+        await play(actor, [roomPosition(besideStool), {...roomPosition({x: 435, y: 477}), offset: .68}, roomPosition(stool)], 430);
+      }
+      actor.classList.remove("face-right");
+      place(stool);
+      actor.dataset.pose = "seated";
+      if (animate) {
+        await play(friend, [{rotate: "0deg"}, {rotate: "-5deg", offset: .6}, {rotate: "-2deg"}], 280);
+      }
+      scene.classList.add("screen-on");
+      if (animate) {
+        await play(screen, [
+          {opacity: .15, scale: ".8 .08"}, {opacity: 1, scale: "1 .2", offset: .3},
+          {opacity: 1, scale: "1 1", offset: .65}, {opacity: 1, scale: "1 1"}
+        ], 520);
+      }
+      if (deskVisit !== visit || home.hidden || document.hidden) return;
+      const source = screen.getBoundingClientRect();
+      browser.showModal();
+      visit.opened = true;
+      if (animate) {
+        const target = browser.getBoundingClientRect();
+        const fromScreen = `translate(${source.left - target.left}px,${source.top - target.top}px) scale(${source.width / target.width},${source.height / target.height})`;
+        await play(browser, [{transform: fromScreen, opacity: .65}, {transform: "none", opacity: 1}], 310, "cubic-bezier(.18,.72,.26,1)");
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        leaveDesk();
+        throw error;
+      }
+    }
   }
 
   function leaveDesk() {
-    clearTimeout(openTimer);
-    if (!seated) return;
-    seated = false;
-    actor.classList.remove("seated");
-    place({x: 565, y: 555});
+    if (!deskVisit) return;
+    const visit = deskVisit;
+    deskVisit = null;
+    visit.animation?.cancel();
+    actor.classList.remove("walking", "face-right");
+    delete actor.dataset.pose;
+    scene.classList.remove("screen-on");
+    place(visit.opened ? {x: 565, y: 555} : visit.entry);
   }
 
   function setMaximized(value) {
@@ -103,7 +158,7 @@
       dy = destination.y - y;
       if (Math.hypot(dx, dy) <= stride) {
         move(dx, dy);
-        stop();
+        if (!deskVisit) stop();
         return;
       }
     } else {
@@ -115,11 +170,11 @@
     }
     const length = Math.hypot(dx, dy) || 1;
     move(stride * dx / length, stride * dy / length);
-    if (!seated) frame = requestAnimationFrame(walk);
+    if (!deskVisit) frame = requestAnimationFrame(walk);
   }
 
   function start() {
-    if (frame || seated) return;
+    if (frame || deskVisit) return;
     lastTime = performance.now();
     frame = requestAnimationFrame(walk);
   }
@@ -130,11 +185,11 @@
   }
 
   window.addEventListener("keydown", event => {
-    if (event.key === "Escape" && seated && !browser.open) leaveDesk();
-    if (home.hidden || seated || !directions.has(event.key) || !acceptsArrows(event.target) ||
+    if (event.key === "Escape" && deskVisit && !browser.open) leaveDesk();
+    if (home.hidden || browser.open || !directions.has(event.key) || !acceptsArrows(event.target) ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    if (pressed.has(event.key)) return;
+    if (deskVisit || pressed.has(event.key)) return;
     destination = null;
     pressed.add(event.key);
     const [dx, dy] = directions.get(event.key);
@@ -146,7 +201,7 @@
   });
 
   scene.addEventListener("click", event => {
-    if (seated) return;
+    if (deskVisit) return;
     if (computer.contains(event.target)) {
       pressed.clear();
       destination = deskApproach;
@@ -164,14 +219,15 @@
     destination = point;
     start();
   });
-  document.addEventListener("focusin", event => { if (!acceptsArrows(event.target)) stop(); });
+  function pauseRoom() {
+    stop();
+    if (!browser.open) leaveDesk();
+  }
+  document.addEventListener("focusin", event => { if (!acceptsArrows(event.target)) pauseRoom(); });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stop();
-      if (!browser.open) leaveDesk();
-    }
+    if (document.hidden) pauseRoom();
   });
-  window.addEventListener("blur", stop);
+  window.addEventListener("blur", pauseRoom);
   function exitRoom() {
     stop();
     leaveDesk();

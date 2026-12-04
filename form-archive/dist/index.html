@@ -9,10 +9,10 @@
   <link rel="icon" href="assets/mark.png">
   <link rel="preload" as="image" href="assets/miniroom.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/neodgm-pro.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=mini-4">
+  <link rel="stylesheet" href="style.css?v=mini-5">
   <script src="portfolio.js?v=mini-3" defer></script>
-  <script src="mini-book.js?v=mini-4" defer></script>
-  <script src="miniroom.js?v=2" defer></script>
+  <script src="mini-book.js?v=mini-5" defer></script>
+  <script src="miniroom.js?v=3" defer></script>
   <script src="site.js?v=mini-4" defer></script>
 </head>
 <body id="top">
@@ -29,9 +29,16 @@
               <div class="room-window">
                 <div class="room-scene">
                   <img src="assets/miniroom.webp" alt="나무 바닥 위에 CRT 컴퓨터와 책장, 창문이 놓인 픽셀 아트 공부방" width="960" height="540" fetchpriority="high" draggable="false">
+                  <span class="crt-screen" aria-hidden="true"></span>
                   <button class="room-computer" type="button" aria-label="컴퓨터에 앉아 프로필 열기" title="컴퓨터에 앉아 프로필 열기" aria-haspopup="dialog" aria-controls="profile-browser"></button>
                   <div class="room-actor">
-                    <button class="room-friend" id="room-friend" type="button" aria-label="미니미에게 인사하기"><canvas width="32" height="38" aria-hidden="true"></canvas><canvas class="seated-sprite" width="32" height="38" aria-hidden="true"></canvas></button>
+                    <button class="room-friend" id="room-friend" type="button" aria-label="미니미에게 인사하기">
+                      <canvas width="32" height="38" aria-hidden="true"></canvas>
+                      <canvas class="step-sprite" width="32" height="38" aria-hidden="true"></canvas>
+                      <canvas class="side-sprite" width="32" height="38" aria-hidden="true"></canvas>
+                      <canvas class="back-sprite" width="32" height="38" aria-hidden="true"></canvas>
+                      <canvas class="seated-sprite" width="32" height="38" aria-hidden="true"></canvas>
+                    </button>
                     <span class="room-speech" id="room-speech" role="status"></span>
                   </div>
                 </div>
