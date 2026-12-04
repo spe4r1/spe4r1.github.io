@@ -15,11 +15,11 @@ window.portfolio = {
     { label: "2023년", entries: [
       { title: "KISA 실전형 사이버훈련장", detail: "스피어피싱 과정" },
       { title: "KISA 실전형 사이버훈련장", detail: "상위 30인 선발" },
-      { title: "스피어피싱 대응훈련 동상" },
+      { title: "스피어피싱 대응훈련", detail: "동상" },
       { title: "공군 정보보호병 입대" }
     ] },
     { label: "2025년", entries: [
-      { title: "scriptCTF 일반부 2위" },
+      { title: "scriptCTF", detail: "일반부 2위" },
       { title: "42경산" }
     ] },
     { label: "2026년", entries: [
