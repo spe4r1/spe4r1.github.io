@@ -51,13 +51,17 @@
   }
 
   function move(dx, dy) {
-    const next = floorPoint(x + dx, y + dy);
+    const requestedX = x + dx;
+    const next = floorPoint(requestedX, y + dy);
+    // Walking diagonally toward the CRT can reach the desk-side floor edge before the stool.
+    const atDeskEdge = pressed.size > 0 && dx <= 0 && dy <= 0 &&
+      requestedX < next.x - 0.05 && next.x >= 365 && next.x <= 610;
     if (Math.abs(next.x - x) > 0.1) actor.classList.toggle("face-right", next.x > x);
     actor.classList.toggle("walking", Math.abs(next.x - x) + Math.abs(next.y - y) > 0.1);
     const towardChair = (next.x - x) * (besideStool.x - x) + (next.y - y) * (besideStool.y - y);
     place(next);
-    if ((towardChair > 0 || destination === deskApproach) &&
-        ((x - 454) / 48) ** 2 + ((y - 530) / 45) ** 2 <= 1) sitAtDesk();
+    const nearStool = ((x - 454) / 48) ** 2 + ((y - 530) / 45) ** 2 <= 1;
+    if (atDeskEdge || (nearStool && (towardChair > 0 || destination === deskApproach))) sitAtDesk();
   }
 
   function stop() {
@@ -85,7 +89,10 @@
         actor.classList.toggle("face-right", besideStool.x > x);
         actor.classList.add("walking");
         const distance = Math.hypot(besideStool.x - x, besideStool.y - y);
-        await play(actor, [roomPosition(visit.entry), roomPosition(besideStool)], Math.max(340, distance * 9), "ease-out");
+        const route = [roomPosition(visit.entry)];
+        if (distance > 96) route.push(roomPosition(deskApproach));
+        route.push(roomPosition(besideStool));
+        await play(actor, route, Math.max(340, distance * 9), "ease-out");
         place(besideStool);
         actor.classList.remove("walking", "face-right");
 
@@ -100,6 +107,9 @@
       actor.dataset.pose = "seated";
       if (animate) {
         await play(friend, [{rotate: "0deg"}, {rotate: "-5deg", offset: .6}, {rotate: "-2deg"}], 280);
+      } else {
+        await new Promise(resolve => setTimeout(resolve, 240));
+        if (deskVisit !== visit) return;
       }
       scene.classList.add("screen-on");
       if (animate) {
@@ -107,16 +117,12 @@
           {opacity: .15, scale: ".8 .08"}, {opacity: 1, scale: "1 .2", offset: .3},
           {opacity: 1, scale: "1 1", offset: .65}, {opacity: 1, scale: "1 1"}
         ], 520);
+      } else {
+        await new Promise(resolve => setTimeout(resolve, 320));
       }
       if (deskVisit !== visit || home.hidden || document.hidden) return;
-      const source = screen.getBoundingClientRect();
       browser.showModal();
       visit.opened = true;
-      if (animate) {
-        const target = browser.getBoundingClientRect();
-        const fromScreen = `translate(${source.left - target.left}px,${source.top - target.top}px) scale(${source.width / target.width},${source.height / target.height})`;
-        await play(browser, [{transform: fromScreen, opacity: .65}, {transform: "none", opacity: 1}], 310, "cubic-bezier(.18,.72,.26,1)");
-      }
     } catch (error) {
       if (error.name !== "AbortError") {
         leaveDesk();
