@@ -9,10 +9,11 @@
   <link rel="icon" href="assets/mark.png">
   <link rel="preload" as="image" href="assets/miniroom.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/neodgm-pro.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=mini-2">
-  <script src="portfolio.js?v=mini-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=mini-3">
+  <script src="portfolio.js?v=mini-3" defer></script>
   <script src="mini-book.js?v=mini-1" defer></script>
-  <script src="site.js?v=mini-1" defer></script>
+  <script src="miniroom.js?v=1" defer></script>
+  <script src="site.js?v=mini-3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 이동</a>
@@ -27,12 +28,14 @@
               <header class="page-heading"><h2 id="room-title" lang="en">Mini Room</h2><span>미니룸</span></header>
               <div class="room-window">
                 <div class="room-scene">
-                  <img src="assets/miniroom.webp" alt="나무 바닥 위에 CRT 컴퓨터와 책장, 창문이 놓인 픽셀 아트 공부방" width="960" height="540" fetchpriority="high">
-                  <button class="room-friend" id="room-friend" type="button" aria-label="미니미에게 인사하기"><canvas width="32" height="38" aria-hidden="true"></canvas></button>
-                  <span class="room-speech" id="room-speech" role="status"></span>
+                  <img src="assets/miniroom.webp" alt="나무 바닥 위에 CRT 컴퓨터와 책장, 창문이 놓인 픽셀 아트 공부방" width="960" height="540" fetchpriority="high" draggable="false">
+                  <div class="room-actor">
+                    <button class="room-friend" id="room-friend" type="button" aria-label="미니미에게 인사하기" aria-describedby="walk-help"><canvas width="32" height="38" aria-hidden="true"></canvas></button>
+                    <span class="room-speech" id="room-speech" role="status"></span>
+                  </div>
                 </div>
               </div>
-              <div class="room-caption"><strong>SPE4R의 공부방</strong><button id="say-hi" type="button">미니미에게 인사</button></div>
+              <div class="room-caption"><div class="room-legend"><strong>SPE4R의 공부방</strong><span id="walk-help">방향키나 바닥 터치로 이동</span></div><button id="say-hi" type="button">미니미에게 인사</button></div>
             </section>
             <section class="leaf" id="about" aria-labelledby="about-title" hidden>
               <header class="page-heading"><h2 id="about-title" lang="en">Profile</h2><span>자기소개</span></header>

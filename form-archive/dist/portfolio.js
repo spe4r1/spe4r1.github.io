@@ -34,7 +34,7 @@ window.portfolio = {
       slug: "android-intent-paper", category: "논문",
       title: "역방향 추적 기반 Android intent 취약점 분석 기법",
       summary: "한국정보보호학회 논문 · 국가보안기술연구소장상 수상",
-      image: "assets/access-boundary.webp", alt: "파란 공간에 겹쳐 선 사각 프레임",
+      image: "assets/album-research.webp", alt: "연구 노트의 흐름도를 돋보기로 살펴보는 픽셀 그림",
       sections: [
         { heading: "연구 주제", body: "Android 앱의 구성요소는 인텐트(Intent)라는 메시지를 통해 동작을 요청합니다. 이 논문에서는 인텐트와 관련된 취약점을 분석하기 위해 처리 흐름을 역방향으로 추적하는 기법을 다뤘습니다." }
       ]
@@ -43,7 +43,7 @@ window.portfolio = {
       slug: "whitehat-mobile-intent", category: "교육 프로젝트",
       title: "모바일 인텐트 취약점 분석",
       summary: "화이트햇 스쿨 4기에서 진행한 Android 보안 프로젝트",
-      image: "assets/patch-review.webp", alt: "살구색 바탕 위에 놓인 두 장의 코드 변경 카드",
+      image: "assets/album-mobile.webp", alt: "휴대폰과 메시지 봉투를 그린 픽셀 그림",
       sections: [
         { heading: "분석 대상", body: "화이트햇 스쿨 4기 과정에서 Android 앱이 인텐트로 요청을 주고받는 과정의 취약점을 분석했습니다." }
       ]
@@ -52,7 +52,7 @@ window.portfolio = {
       slug: "cloud-ips-saas", category: "산학협력",
       title: "Cloud IPS SaaS 개발",
       summary: "윈스테크넷 산학협력 프로젝트 · 클라우드 침입방지시스템 개발",
-      image: "assets/event-trace.webp", alt: "연녹색 공간에서 봉우리처럼 이어지는 신호 파형",
+      image: "assets/album-cloud.webp", alt: "서버와 구름, 방패를 함께 그린 픽셀 그림",
       sections: [
         { heading: "개발 대상", body: "윈스테크넷과의 산학협력 프로젝트에서 클라우드 침입방지시스템(IPS)을 서비스형 소프트웨어(SaaS)로 제공하는 개발 작업에 참여했습니다." }
       ]

@@ -33,6 +33,7 @@
     byId("reader-title").textContent = record.title;
     byId("reader-summary").textContent = record.summary;
     const image = byId("reader-image");
+    if (isProject) image.classList.add("album-print");
     image.src = record.image;
     image.alt = record.alt;
     image.hidden = false;
@@ -118,8 +119,8 @@
     const image = create("img");
     image.src = project.image;
     image.alt = project.alt;
-    image.width = 1080;
-    image.height = 650;
+    image.width = 900;
+    image.height = 600;
     image.loading = "lazy";
     cover.append(image);
     const title = create("h3", "card-title", project.title);
