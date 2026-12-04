@@ -67,9 +67,7 @@
     return;
   }
 
-  document.title = portfolio.name + " — Portfolio";
-  byId("headline").textContent = portfolio.name;
-  byId("headline-accent").textContent = portfolio.headlineAccent;
+  document.title = portfolio.name + "의 미니홈피";
   byId("about-text").textContent = portfolio.about;
 
   const fields = byId("profile-fields");
@@ -156,4 +154,21 @@
     }
   }
   renderCategory(null);
+
+  const news = byId("news");
+  function addNews(label, title, href) {
+    const item = create("li");
+    const link = create("a", "", title);
+    link.href = href;
+    item.append(create("span", "news-label", label), link);
+    news.append(item);
+  }
+  const latestYear = portfolio.resume.at(-1);
+  if (latestYear) {
+    const entry = latestYear.entries.at(-1);
+    if (entry) addNews("다이어리", [entry.title, entry.detail].filter(Boolean).join(" · "), "#year-" + parseInt(latestYear.label, 10));
+  }
+  for (const project of portfolio.projects.slice(1, 3)) {
+    addNews("사진첩", project.title, "article.html?project=" + encodeURIComponent(project.slug));
+  }
 })();
