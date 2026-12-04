@@ -26,8 +26,8 @@ window.portfolio = {
       { title: "대구대학교 정보보호영재교육원", detail: "튜터" },
       { title: "윈스테크넷 산학협력 프로젝트", detail: "Cloud IPS SaaS 개발" },
       { title: "화이트햇 스쿨", detail: "4기 수료" },
-      { title: "카카오 버그바운티", detail: "Special Contributor (WHS4th InSecT) 등록" },
-      { title: "한국정보보호학회 논문 「역방향 추적 기반 Android intent 취약점 분석 기법」", detail: "국가보안기술연구소장상" }
+      { title: "한국정보보호학회 논문 「역방향 추적 기반 Android intent 취약점 분석 기법」", detail: "국가보안기술연구소장상" },
+      { title: "카카오 버그바운티", detail: "Special Contributor (WHS4th InSecT) 등록" }
     ] }
   ],
   contact: { email: "", github: "", blog: "" },
