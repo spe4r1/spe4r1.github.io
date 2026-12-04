@@ -116,10 +116,21 @@
 
   const contact = byId("contact-info");
   const { email, github, blog } = portfolio.contact;
-  for (const [label, href] of [[email, email && "mailto:" + email], ["GitHub", github || contact.dataset.github], ["블로그", blog]]) {
+  const contactLinks = [
+    [email, email && "mailto:" + email],
+    ["GitHub", github || contact.dataset.github],
+    ["LinkedIn", contact.dataset.linkedin],
+    ["블로그", blog]
+  ];
+  for (const [label, href] of contactLinks) {
     if (!href) continue;
     const link = create("a", "author-email", label);
     link.href = href;
+    if (professional) {
+      const arrow = create("span", "contact-arrow", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      link.append(arrow);
+    }
     contact.append(link);
   }
   if (!contact.children.length) contact.append(create("p", "meta", "연락처는 준비 중입니다."));
