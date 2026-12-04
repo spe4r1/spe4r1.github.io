@@ -74,10 +74,14 @@
 
   const fields = byId("profile-fields");
   for (const [label, items] of [["관심 분야", portfolio.interests], ["기술·도구", portfolio.skills]]) {
-    if (items.length) fields.append(create("dt", "", label), create("dd", "", items.join(" · ")));
+    if (!items.length) continue;
+    const values = create("dd");
+    for (const item of items) values.append(create("span", "", item));
+    fields.append(create("dt", "", label), values);
   }
 
   const resume = byId("resume");
+  const yearIndex = byId("year-index");
   for (const { label, entries } of portfolio.resume) {
     const group = create("div", "resume-group");
     const list = create("ul", "resume-list");
@@ -89,6 +93,10 @@
       list.append(item);
     }
     const year = create("h3", "resume-year");
+    year.id = "year-" + parseInt(label, 10);
+    const yearLink = create("a", "", label);
+    yearLink.href = "#" + year.id;
+    yearIndex.append(yearLink);
     year.append(create("span", "resume-year-label", label));
     group.append(year, list);
     resume.append(group);

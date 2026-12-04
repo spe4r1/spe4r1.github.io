@@ -1,6 +1,6 @@
 window.portfolio = {
   name: "SPE4R",
-  headlineAccent: "portfolio.",
+  headlineAccent: "Security portfolio",
   about: "대구대학교에서 사이버보안을 전공하며 웹 해킹과 모바일 보안을 공부하고 있습니다. 특히 모의해킹에 관심이 있습니다. 화이트햇 스쿨에서는 Android 인텐트 취약점을 분석했습니다.",
   interests: ["웹 해킹", "모바일 보안", "모의해킹"],
   skills: [],

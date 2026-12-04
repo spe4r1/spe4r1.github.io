@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0c0c">
+  <meta name="theme-color" content="#101429">
   <meta name="description" content="SPE4R의 보안 포트폴리오. Android 인텐트 취약점 연구, Cloud IPS SaaS 개발 프로젝트, 교육 및 수상 이력.">
   <title>SPE4R — Portfolio</title>
   <link rel="icon" href="assets/mark.png">
   <link rel="preload" as="image" href="assets/knot.webp">
-  <link rel="stylesheet" href="style.css?v=timeline-1">
-  <link rel="stylesheet" href="entrance.css">
+  <link rel="preload" as="font" href="assets/zalando-sans-expanded-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=orbit-1">
+  <link rel="stylesheet" href="entrance.css?v=orbit-1">
   <script>
     // Hold the first paint only while the entrance renderer starts.
     if (!location.hash || location.hash === "#top") {
@@ -17,9 +18,9 @@
       setTimeout(() => document.documentElement.classList.remove("entry-pending"), 1800);
     }
   </script>
-  <script src="portfolio.js?v=portfolio-11" defer></script>
-  <script src="site.js?v=timeline-1" defer></script>
-  <script src="entrance.js" defer></script>
+  <script src="portfolio.js?v=orbit-1" defer></script>
+  <script src="site.js?v=orbit-1" defer></script>
+  <script src="entrance.js?v=orbit-1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 이동</a>
@@ -30,27 +31,30 @@
         <span data-brand>SPE4R</span>
       </a>
       <nav aria-label="주 메뉴">
-        <a href="#experience">이력</a><a href="#projects">프로젝트</a><a href="#contact">연락처</a>
+        <a href="#about">소개</a><a href="#experience">이력</a><a href="#projects">프로젝트</a><a href="#contact">연락처</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title"><span id="headline">SPE4R</span><em id="headline-accent">portfolio.</em></h1>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage shell">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span id="headline-accent">Security portfolio</span><span id="headline">SPE4R</span></h1>
+        </div>
+        <div class="hero-art">
+          <div class="plot" aria-hidden="true"></div>
+          <div class="orbit orbit-wide" aria-hidden="true"></div>
+          <div class="orbit orbit-steep" aria-hidden="true"></div>
+          <img class="sculpture" src="assets/knot.webp" width="1204" height="1250" alt="은빛 주름이 겹쳐진 매듭 조형물" fetchpriority="high">
+        </div>
+      </div>
+      <div class="hero-controls shell">
         <div class="hero-links">
           <a class="primary" href="#projects"><i class="grid-icon" aria-hidden="true"></i>프로젝트 보기</a>
           <a class="secondary" href="#about">자기소개</a>
         </div>
+        <button id="replay-entry" type="button" aria-label="인트로 다시 보기" title="인트로 다시 보기" hidden><span class="replay-icon" aria-hidden="true">↻</span><span class="replay-label">인트로 다시 보기</span></button>
       </div>
-      <figure class="hero-art">
-        <div class="plot" aria-hidden="true"></div>
-        <div class="register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <img class="sculpture" src="assets/knot.webp" width="1204" height="1250" alt="촘촘한 은빛 주름이 세 겹으로 맞물린 매듭 조형물" fetchpriority="high">
-        <figcaption><span></span>KNOT STUDY <b>/</b> DIGITAL SCULPTURE
-          <button id="replay-entry" type="button" hidden aria-label="인트로 다시 보기" title="인트로 다시 보기">↻</button>
-        </figcaption>
-      </figure>
     </section>
     <section class="about section-line" id="about" aria-labelledby="about-title">
       <div class="shell about-inner">
@@ -62,7 +66,10 @@
     </section>
     <section class="about section-line" id="experience" aria-labelledby="experience-title">
       <div class="shell experience-inner">
-        <h2 id="experience-title">Experience</h2>
+        <div class="experience-index">
+          <h2 id="experience-title">Experience</h2>
+          <nav id="year-index" class="year-index" aria-label="연도별 이력"></nav>
+        </div>
         <div class="resume" id="resume"></div>
       </div>
     </section>

@@ -99,7 +99,7 @@
       height: Math.min(sculpture.clientHeight, sculpture.clientWidth / aspect), aspect
     };
     glow = context.createRadialGradient(width * .48, height * .46, 0, width * .48, height * .46, Math.max(width, height) * .56);
-    glow.addColorStop(0, "#171b22"); glow.addColorStop(.6, "#0c0e12"); glow.addColorStop(1, "#090a0c");
+    glow.addColorStop(0, "#314fc4"); glow.addColorStop(.6, "#1d2c73"); glow.addColorStop(1, "#101429");
   }
 
   function projectStrands(time, pose) {
