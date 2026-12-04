@@ -88,8 +88,19 @@
     rect(7,10,13,1,"#53727a"); rect(9,12,2,3,"#99edcf"); rect(16,12,2,3,"#99edcf");
     rect(12,16,3,1,"#99edcf"); rect(8,16,2,1,"#db9c8c"); rect(18,16,2,1,"#db9c8c");
     rect(23,12,2,1,"#778780"); rect(23,14,2,1,"#778780"); rect(23,18,1,1,"#d37753");
+    if (canvas.classList.contains("seated-sprite")) {
+      // Show the back of the CRT, arms at the keyboard and knees bent over the stool.
+      rect(5,8,18,12,shell); rect(5,8,2,11,shade);
+      for (let row = 10; row < 16; row += 2) rect(10,row,9,1,"#89968e");
+      rect(17,17,4,2,light); rect(19,17,2,1,shade);
+      c.clearRect(0,23,32,15);
+      rect(9,22,14,7,ink); rect(10,23,12,5,"#54838b"); rect(19,23,3,5,"#82b0ac");
+      rect(5,22,5,4,ink); rect(4,21,4,3,light);
+      rect(9,28,14,3,ink); rect(8,27,7,2,"#6b8b93");
+      rect(8,29,4,4,ink); rect(5,32,7,2,ink); rect(6,31,4,2,"#9aa8a5");
+    }
   }
-  for (const canvas of document.querySelectorAll(".portrait canvas, .room-friend canvas")) drawMinimi(canvas);
+  for (const canvas of document.querySelectorAll(".portrait canvas, .room-friend canvas, .ie-avatar")) drawMinimi(canvas);
 
   const music = profile.querySelector("audio");
   const play = profile.querySelector(".play-music");

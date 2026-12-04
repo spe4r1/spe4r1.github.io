@@ -70,6 +70,7 @@
 
   document.title = portfolio.name + "의 미니홈피";
   byId("about-text").textContent = portfolio.about;
+  byId("ie-bio").textContent = portfolio.about;
 
   const fields = byId("profile-fields");
   for (const [label, items] of [["관심 분야", portfolio.interests], ["기술·도구", portfolio.skills]]) {
@@ -78,6 +79,7 @@
     for (const item of items) values.append(create("span", "", item));
     fields.append(create("dt", "", label), values);
   }
+  byId("ie-fields").replaceChildren(...Array.from(fields.children, field => field.cloneNode(true)));
 
   const resume = byId("resume");
   const yearIndex = byId("year-index");

@@ -9,11 +9,11 @@
   <link rel="icon" href="assets/mark.png">
   <link rel="preload" as="image" href="assets/miniroom.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/neodgm-pro.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=mini-3">
+  <link rel="stylesheet" href="style.css?v=mini-4">
   <script src="portfolio.js?v=mini-3" defer></script>
-  <script src="mini-book.js?v=mini-1" defer></script>
-  <script src="miniroom.js?v=1" defer></script>
-  <script src="site.js?v=mini-3" defer></script>
+  <script src="mini-book.js?v=mini-4" defer></script>
+  <script src="miniroom.js?v=2" defer></script>
+  <script src="site.js?v=mini-4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 이동</a>
@@ -29,17 +29,18 @@
               <div class="room-window">
                 <div class="room-scene">
                   <img src="assets/miniroom.webp" alt="나무 바닥 위에 CRT 컴퓨터와 책장, 창문이 놓인 픽셀 아트 공부방" width="960" height="540" fetchpriority="high" draggable="false">
+                  <button class="room-computer" type="button" aria-label="컴퓨터에 앉아 프로필 열기" title="컴퓨터에 앉아 프로필 열기" aria-haspopup="dialog" aria-controls="profile-browser"></button>
                   <div class="room-actor">
-                    <button class="room-friend" id="room-friend" type="button" aria-label="미니미에게 인사하기" aria-describedby="walk-help"><canvas width="32" height="38" aria-hidden="true"></canvas></button>
+                    <button class="room-friend" id="room-friend" type="button" aria-label="미니미에게 인사하기"><canvas width="32" height="38" aria-hidden="true"></canvas><canvas class="seated-sprite" width="32" height="38" aria-hidden="true"></canvas></button>
                     <span class="room-speech" id="room-speech" role="status"></span>
                   </div>
                 </div>
               </div>
-              <div class="room-caption"><div class="room-legend"><strong>SPE4R의 공부방</strong><span id="walk-help">방향키나 바닥 터치로 이동</span></div><button id="say-hi" type="button">미니미에게 인사</button></div>
+              <div class="room-caption"><button id="say-hi" type="button">미니미에게 인사</button></div>
             </section>
             <section class="leaf" id="about" aria-labelledby="about-title" hidden>
               <header class="page-heading"><h2 id="about-title" lang="en">Profile</h2><span>자기소개</span></header>
-              <h3 class="section-title">SPE4R</h3><p class="about-text" id="about-text"></p>
+              <h3 class="section-title" data-brand>SPE4R</h3><p class="about-text" id="about-text"></p>
               <dl class="profile-fields" id="profile-fields"></dl>
             </section>
             <section class="leaf" id="experience" aria-labelledby="experience-title" hidden>
@@ -61,5 +62,28 @@
       </div>
     </div>
   </div>
+  <dialog class="ie-browser" id="profile-browser" aria-labelledby="ie-title">
+    <header class="ie-titlebar">
+      <span class="ie-mark" aria-hidden="true">e</span>
+      <h2 id="ie-title">프로필 - Microsoft Internet Explorer</h2>
+      <form method="dialog" class="ie-controls">
+        <button id="ie-maximize" type="button" aria-label="창 최대화" title="창 최대화"><span aria-hidden="true"></span></button>
+        <button type="submit" aria-label="프로필 창 닫기" title="닫기">×</button>
+      </form>
+    </header>
+    <div class="ie-toolbar">
+      <form method="dialog"><button type="submit"><span aria-hidden="true">◀</span> 뒤로</button></form>
+      <a href="#experience">다이어리</a><a href="#projects">사진첩</a>
+    </div>
+    <div class="ie-location"><span>주소</span><span class="ie-address">https://spe4r1.github.io/#about</span></div>
+    <div class="ie-document">
+      <header class="ie-profile-head"><canvas class="ie-avatar" width="32" height="38" aria-hidden="true"></canvas>
+        <h3 tabindex="-1" autofocus><span data-brand>SPE4R</span>의 프로필</h3>
+      </header>
+      <p class="about-text" id="ie-bio"></p>
+      <dl class="profile-fields" id="ie-fields"></dl>
+    </div>
+    <footer class="ie-status"><span aria-hidden="true">✓</span> 완료</footer>
+  </dialog>
 </body>
 </html>

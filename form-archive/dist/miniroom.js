@@ -5,6 +5,9 @@
   const scene = home.querySelector(".room-scene");
   const actor = scene.querySelector(".room-actor");
   const friend = document.getElementById("room-friend");
+  const computer = scene.querySelector(".room-computer");
+  const browser = document.getElementById("profile-browser");
+  const maximize = document.getElementById("ie-maximize");
   const directions = new Map([
     ["ArrowLeft", [-1, 0]], ["ArrowRight", [1, 0]],
     ["ArrowUp", [0, -1]], ["ArrowDown", [0, 1]]
@@ -15,8 +18,11 @@
   const floor = {
     back: [688, 436], left: [294, 590], front: [591, 685], right: [946, 560]
   };
+  const stool = {x: 431, y: 486};
+  const deskApproach = {x: 515, y: 540};
   let x = width * 0.52, y = height * 0.77;
   let destination = null, frame = 0, lastTime = 0;
+  let seated = false, openTimer;
   const pressed = new Set();
 
   function edgeX(start, end, atY) {
@@ -31,14 +37,20 @@
     return {x: Math.min(maxX, Math.max(minX, nextX)), y: footY};
   }
 
-  function move(dx, dy) {
-    const next = floorPoint(x + dx, y + dy);
-    if (Math.abs(next.x - x) > 0.1) actor.classList.toggle("face-right", next.x > x);
-    actor.classList.toggle("walking", Math.abs(next.x - x) + Math.abs(next.y - y) > 0.1);
+  function place(next) {
     x = next.x;
     y = next.y;
     actor.style.left = (100 * x / width) + "%";
     actor.style.top = (100 * y / height) + "%";
+  }
+
+  function move(dx, dy) {
+    const next = floorPoint(x + dx, y + dy);
+    if (Math.abs(next.x - x) > 0.1) actor.classList.toggle("face-right", next.x > x);
+    actor.classList.toggle("walking", Math.abs(next.x - x) + Math.abs(next.y - y) > 0.1);
+    place(next);
+    // The approach overlaps the walkable floor just in front of the painted stool.
+    if (((x - 439) / 108) ** 2 + ((y - 510) / 72) ** 2 <= 1) sitAtDesk();
   }
 
   function stop() {
@@ -48,6 +60,39 @@
     pressed.clear();
     actor.classList.remove("walking");
   }
+
+  function sitAtDesk() {
+    stop();
+    seated = true;
+    actor.classList.remove("face-right");
+    actor.classList.add("seated");
+    document.getElementById("room-speech").textContent = "";
+    place(stool);
+    openTimer = setTimeout(() => {
+      if (seated && !home.hidden && !document.hidden) browser.showModal();
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600);
+  }
+
+  function leaveDesk() {
+    clearTimeout(openTimer);
+    if (!seated) return;
+    seated = false;
+    actor.classList.remove("seated");
+    place({x: 565, y: 555});
+  }
+
+  function setMaximized(value) {
+    browser.classList.toggle("maximized", value);
+    const label = value ? "이전 크기로" : "창 최대화";
+    maximize.setAttribute("aria-label", label);
+    maximize.title = label;
+  }
+  maximize.addEventListener("click", () => setMaximized(!browser.classList.contains("maximized")));
+  browser.addEventListener("close", () => {
+    leaveDesk();
+    setMaximized(false);
+    if (!home.hidden) friend.focus({preventScroll: true});
+  });
 
   function walk(time) {
     const stride = 270 * Math.min((time - lastTime) / 1000, 0.05);
@@ -70,11 +115,11 @@
     }
     const length = Math.hypot(dx, dy) || 1;
     move(stride * dx / length, stride * dy / length);
-    frame = requestAnimationFrame(walk);
+    if (!seated) frame = requestAnimationFrame(walk);
   }
 
   function start() {
-    if (frame) return;
+    if (frame || seated) return;
     lastTime = performance.now();
     frame = requestAnimationFrame(walk);
   }
@@ -85,7 +130,8 @@
   }
 
   window.addEventListener("keydown", event => {
-    if (home.hidden || !directions.has(event.key) || !acceptsArrows(event.target) ||
+    if (event.key === "Escape" && seated && !browser.open) leaveDesk();
+    if (home.hidden || seated || !directions.has(event.key) || !acceptsArrows(event.target) ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     if (pressed.has(event.key)) return;
@@ -100,6 +146,13 @@
   });
 
   scene.addEventListener("click", event => {
+    if (seated) return;
+    if (computer.contains(event.target)) {
+      pressed.clear();
+      destination = deskApproach;
+      start();
+      return;
+    }
     if (friend.contains(event.target)) { stop(); return; }
     const rect = scene.getBoundingClientRect();
     const targetX = (event.clientX - rect.left) * width / rect.width;
@@ -112,8 +165,18 @@
     start();
   });
   document.addEventListener("focusin", event => { if (!acceptsArrows(event.target)) stop(); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stop();
+      if (!browser.open) leaveDesk();
+    }
+  });
   window.addEventListener("blur", stop);
-  window.addEventListener("pagehide", stop);
-  window.addEventListener("hashchange", stop);
+  function exitRoom() {
+    stop();
+    leaveDesk();
+    if (browser.open) browser.close();
+  }
+  window.addEventListener("pagehide", exitRoom);
+  window.addEventListener("hashchange", exitRoom);
 })();
