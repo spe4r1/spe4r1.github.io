@@ -13,7 +13,7 @@
   mast.className = "book-mast";
   const titleTag = reader ? "div" : "h1";
   mast.innerHTML = `<div class="counts"><span>DIARY <b></b></span><i></i><span>PHOTO <b></b></span></div>
-    <${titleTag} class="book-title"><a href="${homeLink("home")}"><span class="pixel-heart" aria-hidden="true"></span> SPE4R의 미니홈피</a></${titleTag}>`;
+    <${titleTag} class="book-title"><a href="${homeLink("home")}">SPE4R의 미니홈피</a></${titleTag}>`;
   const [diaryCount, albumCount] = mast.querySelectorAll("b");
   diaryCount.textContent = String(portfolio.resume.flatMap(group => group.entries).length).padStart(2, "0");
   albumCount.textContent = String(portfolio.projects.length).padStart(2, "0");

@@ -57,8 +57,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .counts b { color: var(--orange); }
 .counts i { height: .75em; border-left: 1px solid #aeb8b3; }
 .book-title { padding-left: 6px; font-size: 2rem; color: #2a6880; font-weight: 400; line-height: 1.25; }
-.book-title a { display: inline-flex; align-items: center; gap: .6rem; }
-.pixel-heart { display: inline-block; width: 16px; height: 14px; background: #dc796f; clip-path: polygon(0 14%,13% 14%,13% 0,38% 0,38% 14%,50% 14%,50% 28%,63% 28%,63% 14%,75% 14%,75% 0,88% 0,88% 14%,100% 14%,100% 57%,87% 57%,87% 71%,75% 71%,75% 86%,62% 86%,62% 100%,38% 100%,38% 86%,25% 86%,25% 71%,13% 71%,13% 57%,0 57%); }
 .book-tabs { position: absolute; z-index: 2; left: calc(100% + 7px); top: 74px; display: grid; gap: 5px; }
 .book-tabs a { display: grid; align-items: center; min-width: 72px; min-height: 42px; padding: 5px 4px; white-space: nowrap; text-align: center; font-size: var(--menu-size); color: #fff; background: #427f93; border: 1px solid #416f80; border-left: 0; border-radius: 0 9px 9px 0; box-shadow: inset 0 1px 0 #ffffff50, 1px 2px 0 #577a852e; }
 .book-tabs a:hover { background: #346d83; text-decoration: none; }
@@ -252,7 +250,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .book { border-radius: 10px; padding: 0 7px 8px; }
   .book-mast { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; padding: 10px 3px; gap: 2px 6px; }
   .book-title { order: -1; font-size: 1.25rem; padding: 0; }
-  .book-title a { gap: 4px; }.pixel-heart { width: 12px; height: 11px; }
   .counts { gap: 5px; padding: 0; font-size: .75rem; }
   .book-tabs { position: sticky; top: 0; left: auto; display: flex; gap: 3px; margin: 0 1px 5px; background: #eeeFE7; z-index: 4; }
   .book-tabs a { flex: 1 0 auto; min-width: 0; min-height: 44px; border: 1px solid #538595; border-radius: 5px 5px 1px 1px; padding: 3px 1px; }
