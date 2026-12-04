@@ -1,6 +1,6 @@
 window.portfolio = {
   name: "SPE4R",
-  about: "대구대학교에서 사이버보안을 전공하며 웹 해킹과 모바일 보안을 공부하고 있습니다. 특히 모의해킹에 관심이 있습니다. 화이트햇 스쿨에서는 Android 인텐트 취약점을 분석했습니다.",
+  about: "대구대학교에서 사이버보안을 전공하며 웹 해킹과 모바일 보안을 공부하고 있습니다. 특히 모의해킹에 관심이 있습니다. KISA 화이트햇 스쿨에서는 Android 인텐트 취약점을 분석했습니다.",
   interests: ["웹 해킹", "모바일 보안", "모의해킹"],
   skills: [],
   resume: [
@@ -25,7 +25,7 @@ window.portfolio = {
       { title: "네이버 클라우드 MSP 파트너사", detail: "단기 인턴" },
       { title: "대구대학교 정보보호영재교육원", detail: "튜터" },
       { title: "윈스테크넷 산학협력 프로젝트", detail: "Cloud IPS SaaS 개발" },
-      { title: "화이트햇 스쿨", detail: "4기 수료" },
+      { title: "KISA 화이트햇 스쿨", detail: "4기 수료" },
       { title: "한국정보보호학회 논문 「역방향 추적 기반 Android intent 취약점 분석 기법」", detail: "국가보안기술연구소장상" },
       { title: "카카오 버그바운티", detail: "Special Contributor (WHS4th InSecT) 등록" }
     ] }
@@ -45,11 +45,11 @@ window.portfolio = {
     {
       slug: "whitehat-mobile-intent", category: "교육 프로젝트",
       title: "모바일 인텐트 취약점 분석",
-      summary: "화이트햇 스쿨 4기에서 진행한 Android 보안 프로젝트",
+      summary: "KISA 화이트햇 스쿨 4기에서 진행한 Android 보안 프로젝트",
       image: "assets/album-mobile.webp", alt: "휴대폰과 메시지 봉투를 그린 픽셀 그림",
       portfolioCover: { image: "assets/patch-review.webp", alt: "살구색 바탕 위에 놓인 두 장의 코드 변경 카드" },
       sections: [
-        { heading: "분석 대상", body: "화이트햇 스쿨 4기 과정에서 Android 앱이 인텐트로 요청을 주고받는 과정의 취약점을 분석했습니다." }
+        { heading: "분석 대상", body: "KISA 화이트햇 스쿨 4기 과정에서 Android 앱이 인텐트로 요청을 주고받는 과정의 취약점을 분석했습니다." }
       ]
     },
     {
