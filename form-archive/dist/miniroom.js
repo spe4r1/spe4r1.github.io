@@ -10,6 +10,8 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const browser = document.getElementById("profile-browser");
   const maximize = document.getElementById("ie-maximize");
+  const titlebar = browser.querySelector(".ie-titlebar");
+  let drag = null;
   const directions = new Map([
     ["ArrowLeft", [-1, 0]], ["ArrowRight", [1, 0]],
     ["ArrowUp", [0, -1]], ["ArrowDown", [0, 1]]
@@ -142,8 +144,61 @@
     place(visit.opened ? {x: 565, y: 555} : visit.entry);
   }
 
+  function positionWindow(left, top) {
+    const rect = browser.getBoundingClientRect();
+    const viewport = document.documentElement;
+    // Leave the controls and a piece of the title available to drag back into view.
+    const visibleTitle = Math.min(rect.width, maximize.parentElement.offsetWidth + 64);
+    const minLeft = visibleTitle - rect.width;
+    const maxLeft = Math.max(0, viewport.clientWidth - rect.width);
+    const maxTop = Math.max(0, viewport.clientHeight - titlebar.offsetHeight - 8);
+    browser.style.setProperty("--window-left", Math.max(minLeft, Math.min(left, maxLeft)) + "px");
+    browser.style.setProperty("--window-top", Math.max(0, Math.min(top, maxTop)) + "px");
+    browser.classList.add("moved");
+  }
+
+  function fitMovedWindow() {
+    if (!browser.open || !browser.classList.contains("moved") || browser.classList.contains("maximized")) return;
+    const rect = browser.getBoundingClientRect();
+    positionWindow(rect.left, rect.top);
+  }
+
+  function finishDrag() {
+    if (!drag) return;
+    const id = drag.id;
+    drag = null;
+    if (titlebar.hasPointerCapture(id)) titlebar.releasePointerCapture(id);
+    titlebar.classList.remove("dragging");
+  }
+
+  titlebar.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || drag ||
+        event.target.closest(".ie-controls") || browser.classList.contains("maximized")) return;
+    const rect = browser.getBoundingClientRect();
+    drag = {id: event.pointerId, x: event.clientX - rect.left, y: event.clientY - rect.top};
+    titlebar.setPointerCapture(event.pointerId);
+    titlebar.classList.add("dragging");
+  });
+  titlebar.addEventListener("pointermove", event => {
+    if (event.pointerId === drag?.id) positionWindow(event.clientX - drag.x, event.clientY - drag.y);
+  });
+  titlebar.addEventListener("lostpointercapture", event => {
+    if (event.pointerId === drag?.id) finishDrag();
+  });
+  titlebar.querySelector("h2").addEventListener("keydown", event => {
+    const direction = directions.get(event.key);
+    if (!direction || browser.classList.contains("maximized") || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const rect = browser.getBoundingClientRect();
+    positionWindow(rect.left + direction[0] * 16, rect.top + direction[1] * 16);
+  });
+  window.addEventListener("resize", fitMovedWindow);
+  window.addEventListener("blur", finishDrag);
+
   function setMaximized(value) {
+    finishDrag();
     browser.classList.toggle("maximized", value);
+    if (!value) fitMovedWindow();
     const label = value ? "이전 크기로" : "창 최대화";
     maximize.setAttribute("aria-label", label);
     maximize.title = label;
@@ -151,6 +206,9 @@
   maximize.addEventListener("click", () => setMaximized(!browser.classList.contains("maximized")));
   browser.addEventListener("close", () => {
     leaveDesk();
+    browser.classList.remove("moved");
+    browser.style.removeProperty("--window-left");
+    browser.style.removeProperty("--window-top");
     setMaximized(false);
     if (!home.hidden) friend.focus({preventScroll: true});
   });
