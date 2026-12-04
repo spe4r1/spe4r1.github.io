@@ -10,7 +10,6 @@
   const skip = document.getElementById("skip-entry");
   const chrome = dialog.querySelector(".entry-chrome");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const autoplay = !location.hash || location.hash === "#top";
   if (!context || typeof dialog.showModal !== "function") {
     root.classList.remove("entry-pending");
     return;
@@ -99,7 +98,7 @@
       height: Math.min(sculpture.clientHeight, sculpture.clientWidth / aspect), aspect
     };
     glow = context.createRadialGradient(width * .48, height * .46, 0, width * .48, height * .46, Math.max(width, height) * .56);
-    glow.addColorStop(0, "#314fc4"); glow.addColorStop(.6, "#1d2c73"); glow.addColorStop(1, "#101429");
+    glow.addColorStop(0, "#171b22"); glow.addColorStop(.6, "#0c0e12"); glow.addColorStop(1, "#090a0c");
   }
 
   function projectStrands(time, pose) {
@@ -261,9 +260,5 @@
   motion.addEventListener("change", () => { if (motion.matches) finish(); });
   window.addEventListener("pagehide", finish);
   replay.hidden = false;
-  replay.addEventListener("click", () => play(false));
-  if (autoplay && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
-    const explicitPlayback = new URLSearchParams(location.search).get("intro") === "play";
-    play(motion.matches && !explicitPlayback);
-  } else root.classList.remove("entry-pending");
+  replay.addEventListener("click", () => play(motion.matches));
 })();

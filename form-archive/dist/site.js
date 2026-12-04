@@ -2,6 +2,8 @@
   "use strict";
 
   const portfolio = window.portfolio;
+  const professional = document.documentElement.dataset.layout === "portfolio";
+  const assetBase = new URL(professional ? "../" : "./", document.baseURI);
   const byId = (id) => document.getElementById(id);
   function create(tag, className, text) {
     const element = document.createElement(tag);
@@ -11,6 +13,12 @@
   }
 
   for (const brand of document.querySelectorAll("[data-brand]")) brand.textContent = portfolio.name;
+
+  function setArtwork(image, record) {
+    const art = professional && record.portfolioCover ? record.portfolioCover : record;
+    image.src = new URL(art.image, assetBase).href;
+    image.alt = art.alt;
+  }
 
   // Projects and their supporting notes share the existing reading layout.
   function renderDetail() {
@@ -34,8 +42,7 @@
     byId("reader-summary").textContent = record.summary;
     const image = byId("reader-image");
     if (isProject) image.classList.add("album-print");
-    image.src = record.image;
-    image.alt = record.alt;
+    setArtwork(image, record);
     image.hidden = false;
 
     const body = byId("reader-body");
@@ -68,9 +75,8 @@
     return;
   }
 
-  document.title = portfolio.name + "의 미니홈피";
+  document.title = portfolio.name + (professional ? " — Portfolio" : "의 미니홈피");
   byId("about-text").textContent = portfolio.about;
-  byId("ie-bio").textContent = portfolio.about;
 
   const fields = byId("profile-fields");
   for (const [label, items] of [["관심 분야", portfolio.interests], ["기술·도구", portfolio.skills]]) {
@@ -79,7 +85,10 @@
     for (const item of items) values.append(create("span", "", item));
     fields.append(create("dt", "", label), values);
   }
-  byId("ie-fields").replaceChildren(...Array.from(fields.children, field => field.cloneNode(true)));
+  if (byId("ie-fields")) {
+    byId("ie-bio").textContent = portfolio.about;
+    byId("ie-fields").replaceChildren(...Array.from(fields.children, field => field.cloneNode(true)));
+  }
 
   const resume = byId("resume");
   const yearIndex = byId("year-index");
@@ -95,9 +104,11 @@
     }
     const year = create("h3", "resume-year");
     year.id = "year-" + parseInt(label, 10);
-    const yearLink = create("a", "", label);
-    yearLink.href = "#" + year.id;
-    yearIndex.append(yearLink);
+    if (yearIndex) {
+      const yearLink = create("a", "", label);
+      yearLink.href = "#" + year.id;
+      yearIndex.append(yearLink);
+    }
     year.append(create("span", "resume-year-label", label));
     group.append(year, list);
     resume.append(group);
@@ -105,7 +116,7 @@
 
   const contact = byId("contact-info");
   const { email, github, blog } = portfolio.contact;
-  for (const [label, href] of [[email, email && "mailto:" + email], ["GitHub", github], ["블로그", blog]]) {
+  for (const [label, href] of [[email, email && "mailto:" + email], ["GitHub", github || contact.dataset.github], ["블로그", blog]]) {
     if (!href) continue;
     const link = create("a", "author-email", label);
     link.href = href;
@@ -119,8 +130,7 @@
     link.href = "article.html?project=" + encodeURIComponent(project.slug);
     const cover = create("span", "cover");
     const image = create("img");
-    image.src = project.image;
-    image.alt = project.alt;
+    setArtwork(image, project);
     image.width = 900;
     image.height = 600;
     image.loading = "lazy";
@@ -159,6 +169,7 @@
   renderCategory(null);
 
   const news = byId("news");
+  if (!news) return;
   function addNews(label, title, href) {
     const item = create("li");
     const link = create("a", "", title);
