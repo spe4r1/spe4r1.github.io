@@ -55,9 +55,9 @@
   function move(dx, dy) {
     const requestedX = x + dx;
     const next = floorPoint(requestedX, y + dy);
-    // Walking diagonally toward the CRT can reach the desk-side floor edge before the stool.
+    // At the back corner, pressing left should continue along the wall to the desk.
     const atDeskEdge = pressed.size > 0 && dx <= 0 && dy <= 0 &&
-      requestedX < next.x - 0.05 && next.x >= 365 && next.x <= 610;
+      requestedX < next.x - 0.05 && next.x >= 365 && (next.x <= 610 || dx < 0);
     if (Math.abs(next.x - x) > 0.1) actor.classList.toggle("face-right", next.x > x);
     actor.classList.toggle("walking", Math.abs(next.x - x) + Math.abs(next.y - y) > 0.1);
     const towardChair = (next.x - x) * (besideStool.x - x) + (next.y - y) * (besideStool.y - y);
@@ -76,17 +76,28 @@
 
   async function sitAtDesk() {
     stop();
-    const visit = {entry: {x, y}, animation: null, opened: false};
+    const visit = {entry: {x, y}, cancelStep: null, opened: false};
     deskVisit = visit;
     document.getElementById("room-speech").textContent = "";
+    const animate = !reducedMotion.matches && typeof actor.animate === "function";
 
     function play(element, keyframes, duration, easing = "ease-in-out") {
-      visit.animation = element.animate(keyframes, {duration, easing});
-      return visit.animation.finished;
+      if (animate) {
+        const effect = element.animate(keyframes, {duration, easing});
+        visit.cancelStep = () => effect.cancel();
+        return effect.finished;
+      }
+      // Each pose still needs reading time when continuous movement is disabled.
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(resolve, duration);
+        visit.cancelStep = () => {
+          clearTimeout(timer);
+          reject(new DOMException("Desk visit cancelled", "AbortError"));
+        };
+      });
     }
 
     try {
-      const animate = !reducedMotion.matches && typeof actor.animate === "function";
       if (animate) {
         actor.classList.toggle("face-right", besideStool.x > x);
         actor.classList.add("walking");
@@ -94,34 +105,23 @@
         const route = [roomPosition(visit.entry)];
         if (distance > 96) route.push(roomPosition(deskApproach));
         route.push(roomPosition(besideStool));
-        await play(actor, route, Math.max(340, distance * 9), "ease-out");
-        place(besideStool);
-        actor.classList.remove("walking", "face-right");
-
-        actor.dataset.pose = "side";
-        await play(friend, [{rotate: "0deg"}, {rotate: "-5deg", offset: .45}, {rotate: "0deg"}], 260);
-        actor.dataset.pose = "back";
-        // Rise onto the cushion, then settle down onto it.
-        await play(actor, [roomPosition(besideStool), {...roomPosition({x: 435, y: 477}), offset: .68}, roomPosition(stool)], 430);
+        await play(actor, route, Math.min(1200, Math.max(340, distance * 9)), "ease-out");
       }
-      actor.classList.remove("face-right");
+      place(besideStool);
+      actor.classList.remove("walking", "face-right");
+      actor.dataset.pose = "side";
+      await play(friend, [{rotate: "0deg"}, {rotate: "-5deg", offset: .45}, {rotate: "0deg"}], 360);
+      actor.dataset.pose = "back";
+      // Rise onto the cushion, then settle down onto it.
+      await play(actor, [roomPosition(besideStool), {...roomPosition({x: 435, y: 477}), offset: .68}, roomPosition(stool)], 480);
       place(stool);
       actor.dataset.pose = "seated";
-      if (animate) {
-        await play(friend, [{rotate: "0deg"}, {rotate: "-5deg", offset: .6}, {rotate: "-2deg"}], 280);
-      } else {
-        await new Promise(resolve => setTimeout(resolve, 240));
-        if (deskVisit !== visit) return;
-      }
+      await play(friend, [{rotate: "0deg"}, {rotate: "-5deg", offset: .6}, {rotate: "-2deg"}], 400);
       scene.classList.add("screen-on");
-      if (animate) {
-        await play(screen, [
-          {opacity: .15, scale: ".8 .08"}, {opacity: 1, scale: "1 .2", offset: .3},
-          {opacity: 1, scale: "1 1", offset: .65}, {opacity: 1, scale: "1 1"}
-        ], 520);
-      } else {
-        await new Promise(resolve => setTimeout(resolve, 320));
-      }
+      await play(screen, [
+        {opacity: .15, scale: ".8 .08"}, {opacity: 1, scale: "1 .2", offset: .3},
+        {opacity: 1, scale: "1 1", offset: .65}, {opacity: 1, scale: "1 1"}
+      ], 520);
       if (deskVisit !== visit || home.hidden || document.hidden) return;
       browser.showModal();
       visit.opened = true;
@@ -137,7 +137,7 @@
     if (!deskVisit) return;
     const visit = deskVisit;
     deskVisit = null;
-    visit.animation?.cancel();
+    visit.cancelStep?.();
     actor.classList.remove("walking", "face-right");
     delete actor.dataset.pose;
     scene.classList.remove("screen-on");
@@ -245,7 +245,8 @@
 
   function acceptsArrows(target) {
     return target === document.body || target === document.documentElement ||
-      target === home || target === home.parentElement || scene.contains(target);
+      target === home || target === home.parentElement || scene.contains(target) ||
+      target.matches?.('a[href="#home"]');
   }
 
   window.addEventListener("keydown", event => {
