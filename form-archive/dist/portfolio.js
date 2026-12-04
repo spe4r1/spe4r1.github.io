@@ -5,8 +5,12 @@ window.portfolio = {
   interests: ["웹 해킹", "모바일 보안", "모의해킹"],
   skills: [],
   resume: [
+    { label: "2019년", entries: [
+      { title: "고등학교 보안 동아리 SoC 가입" }
+    ] },
     { label: "2022년", entries: [
-      { title: "대구대학교", detail: "사이버보안전공" }
+      { title: "대구대학교", detail: "사이버보안전공" },
+      { title: "대학교 보안 동아리 블루스크린 가입" }
     ] },
     { label: "2023년", entries: [
       { title: "KISA 실전형 사이버훈련장", detail: "스피어피싱 과정" },
