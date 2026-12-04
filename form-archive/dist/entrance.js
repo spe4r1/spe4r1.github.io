@@ -261,4 +261,7 @@
   window.addEventListener("pagehide", finish);
   replay.hidden = false;
   replay.addEventListener("click", () => play(motion.matches));
+  const openingAtTop = !location.hash || location.hash === "#top";
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (openingAtTop && navigation?.type !== "back_forward") play(motion.matches);
 })();
