@@ -99,7 +99,13 @@
       const item = create("li");
       if (entry.period) item.append(create("span", "meta", entry.period));
       item.append(create("strong", "", entry.title));
-      if (entry.detail) item.append(create("span", "meta", entry.detail));
+      if (entry.detail) {
+        const detail = create("span", "meta");
+        for (const part of entry.detail.split(/(「[^」]+」)/)) {
+          detail.append(part.startsWith("「") ? create("b", "", part) : part);
+        }
+        item.append(detail);
+      }
       list.append(item);
     }
     const year = create("h3", "resume-year");
