@@ -8,15 +8,10 @@
   const sculpture = document.querySelector(".sculpture");
   const replay = document.getElementById("replay-entry");
   const skip = document.getElementById("skip-entry");
-  const chrome = dialog.querySelector(".entry-chrome");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!context || typeof dialog.showModal !== "function") {
-    root.classList.remove("entry-pending");
-    return;
-  }
+  if (!context || typeof dialog.showModal !== "function") return;
 
   const TAU = Math.PI * 2;
-  const duration = 4250;
   const samples = 48;
   const ringCount = 144;
   const mix = (a, b, t) => a + (b - a) * t;
@@ -81,8 +76,8 @@
   }
   const bounds = restBounds();
   let width, height, target, glow;
-  let frame = 0, fallback = 0, started = 0;
-  let active = false, gentle = false;
+  let frame = 0, lastFrame = 0;
+  let progress = 0, scrollProgress = 0;
 
   function measure() {
     width = canvas.clientWidth;
@@ -193,7 +188,6 @@
       projectStrands(time, pose);
       drawStrands(time, 1 - metal);
     }
-    if (time >= .65) root.classList.add("entry-docking");
   }
 
   // Preserve the visual opening without camera travel when reduced motion is preferred.
@@ -217,51 +211,81 @@
   }
 
   function finish() {
-    if (!active) return;
-    active = false;
+    if (!dialog.open) return;
     cancelAnimationFrame(frame);
-    clearTimeout(fallback);
-    window.removeEventListener("resize", measure);
-    root.classList.remove("entry-playing", "entry-gentle", "entry-docking", "entry-pending");
+    frame = 0;
+    root.classList.remove("entry-playing", "entry-gentle");
+    root.style.removeProperty("--entry-time");
     dialog.close();
     // Release the full-screen backing store between plays.
     canvas.width = canvas.height = 1;
   }
-  function tick(now) {
-    const time = Math.min(1, (now - started) / (gentle ? 2750 : duration));
-    if (time >= 1) { finish(); return; }
-    if (gentle) paintGentle(time);
-    else paint(time);
-    chrome.style.opacity = String(1 - ease(.62, .83, time));
-    chrome.style.setProperty("--entry-time", time);
-    frame = requestAnimationFrame(tick);
+
+  function render() {
+    root.style.setProperty("--entry-time", progress);
+    if (motion.matches) paintGentle(progress);
+    else paint(progress);
   }
-  function play(reduced) {
-    if (active) return;
-    active = true;
-    gentle = reduced;
-    fallback = setTimeout(finish, duration + 800);
+
+  // Smooth discrete wheel steps without advancing beyond the scroll position.
+  function tick(now) {
+    frame = 0;
+    const elapsed = lastFrame ? now - lastFrame : 16;
+    lastFrame = now;
+    if (motion.matches || Math.abs(scrollProgress - progress) < .001) {
+      progress = scrollProgress;
+    } else {
+      progress = mix(progress, scrollProgress, 1 - Math.exp(-elapsed / 55));
+    }
+    if (progress === 1) { finish(); return; }
+    render();
+    if (progress !== scrollProgress) frame = requestAnimationFrame(tick);
+  }
+
+  function resize() {
+    if (!dialog.open) return;
+    measure();
+    dialog.scrollTop = scrollProgress * (dialog.scrollHeight - dialog.clientHeight);
+    render();
+  }
+
+  dialog.addEventListener("scroll", () => {
+    if (!dialog.open) return;
+    const distance = dialog.scrollHeight - dialog.clientHeight;
+    scrollProgress = dialog.scrollTop >= distance - 1 ? 1 : Math.max(0, dialog.scrollTop / distance);
+    if (!frame) {
+      lastFrame = 0;
+      frame = requestAnimationFrame(tick);
+    }
+  });
+
+  function play() {
+    if (dialog.open) return;
+    progress = scrollProgress = 0;
     try {
       window.scrollTo({ top: 0, behavior: "instant" });
       dialog.showModal();
       root.classList.add("entry-playing");
-      root.classList.toggle("entry-gentle", gentle);
-      root.classList.remove("entry-pending");
-      measure();
-      window.addEventListener("resize", measure);
-      started = performance.now();
-      tick(started);
+      root.classList.toggle("entry-gentle", motion.matches);
+      resize();
     } catch {
       finish();
     }
   }
   skip.addEventListener("click", finish);
   dialog.addEventListener("cancel", (event) => { event.preventDefault(); finish(); });
-  motion.addEventListener("change", () => { if (motion.matches) finish(); });
+  motion.addEventListener("change", () => {
+    if (!dialog.open) return;
+    root.classList.toggle("entry-gentle", motion.matches);
+    render();
+  });
+  sculpture.addEventListener("load", resize);
+  window.addEventListener("resize", resize);
+  window.addEventListener("hashchange", finish);
   window.addEventListener("pagehide", finish);
   replay.hidden = false;
-  replay.addEventListener("click", () => play(motion.matches));
+  replay.addEventListener("click", play);
   const openingAtTop = !location.hash || location.hash === "#top";
   const navigation = performance.getEntriesByType("navigation")[0];
-  if (openingAtTop && navigation?.type !== "back_forward") play(motion.matches);
+  if (openingAtTop && navigation?.type !== "back_forward") play();
 })();

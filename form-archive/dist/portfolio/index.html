@@ -14,9 +14,9 @@
   <link rel="icon" href="../assets/mark.png">
   <link rel="preload" as="image" href="../assets/knot.webp">
   <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="../entrance.css?v=portfolio-1">
-  <script src="../entrance.js?v=portfolio-2" defer blocking="render"></script>
-  <script src="../portfolio.js?v=9" defer></script>
+  <link rel="stylesheet" href="../entrance.css?v=portfolio-2">
+  <script src="../entrance.js?v=portfolio-3" defer blocking="render"></script>
+  <script src="../portfolio.js?v=10" defer></script>
   <script src="../site.js?v=6" defer></script>
 </head>
 <body id="top">
@@ -46,7 +46,7 @@
         <div class="register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <img class="sculpture" src="../assets/knot.webp" width="1204" height="1250" alt="촘촘한 은빛 주름이 세 겹으로 맞물린 매듭 조형물" fetchpriority="high">
         <figcaption><span></span>KNOT STUDY <b>/</b> DIGITAL SCULPTURE
-          <button id="replay-entry" type="button" hidden aria-label="매듭 애니메이션 재생" title="매듭 애니메이션 재생">↻</button>
+          <button id="replay-entry" type="button" hidden aria-label="매듭 인트로 다시 보기" title="매듭 인트로 다시 보기">↻</button>
         </figcaption>
       </figure>
     </section>
@@ -86,15 +86,17 @@
   <footer class="section-line"><div class="shell footer-inner">
     <span class="footer-brand" data-brand>SPE4R</span><a href="#top">맨 위로</a>
   </div></footer>
-  <dialog id="entrance" aria-label="포트폴리오 인트로">
-    <canvas aria-hidden="true"></canvas>
-    <div class="entry-chrome">
-      <div class="brand" aria-hidden="true">
-        <span class="mark"><i></i><i></i><i></i></span><span data-brand>SPE4R</span>
-      </div>
-      <div class="entry-controls">
-        <div class="entry-caption" aria-hidden="true"><i></i>KNOT STUDY</div>
-        <button type="button" id="skip-entry" autofocus>건너뛰기</button>
+  <dialog id="entrance" aria-label="포트폴리오 인트로" aria-describedby="scroll-hint">
+    <div class="entry-stage" tabindex="-1" autofocus>
+      <canvas aria-hidden="true"></canvas>
+      <div class="entry-chrome">
+        <div class="brand" aria-hidden="true">
+          <span class="mark"><i></i><i></i><i></i></span><span data-brand>SPE4R</span>
+        </div>
+        <div class="entry-controls">
+          <div class="entry-caption" id="scroll-hint"><span aria-hidden="true">↓</span>스크롤로 진행<i aria-hidden="true"></i></div>
+          <button type="button" id="skip-entry">건너뛰기</button>
+        </div>
       </div>
     </div>
   </dialog>
