@@ -106,6 +106,7 @@
         }
         item.append(detail);
       }
+      if (entry.award) item.append(create("span", "meta", entry.award));
       list.append(item);
     }
     const year = create("h3", "resume-year");
@@ -197,7 +198,7 @@
   const latestYear = portfolio.resume.at(-1);
   if (latestYear) {
     const entry = latestYear.entries.at(-1);
-    if (entry) addNews("다이어리", [entry.title, entry.detail].filter(Boolean).join(" · "), "#year-" + parseInt(latestYear.label, 10));
+    if (entry) addNews("다이어리", [entry.title, entry.detail, entry.award].filter(Boolean).join(" · "), "#year-" + parseInt(latestYear.label, 10));
   }
   for (const project of portfolio.projects.slice(1, 3)) {
     addNews("사진첩", project.title, "article.html?project=" + encodeURIComponent(project.slug));
