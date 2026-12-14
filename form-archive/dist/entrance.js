@@ -7,7 +7,6 @@
   const context = canvas.getContext("2d");
   const sculpture = document.querySelector(".sculpture");
   const replay = document.getElementById("replay-entry");
-  const skip = document.getElementById("skip-entry");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (!context || typeof dialog.showModal !== "function") return;
 
@@ -272,7 +271,6 @@
       finish();
     }
   }
-  skip.addEventListener("click", finish);
   dialog.addEventListener("cancel", (event) => { event.preventDefault(); finish(); });
   motion.addEventListener("change", () => {
     if (!dialog.open) return;
